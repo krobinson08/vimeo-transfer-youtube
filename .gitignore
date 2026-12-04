@@ -1,1 +1,8 @@
 .vscode
+.env
+vimeo-*.json
+vimeo-*.csv
+
+## location where the downloaded videos are saved
+/downloads/*
+!/downloads/.gitkeep

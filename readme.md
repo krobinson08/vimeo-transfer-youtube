@@ -1,5 +1,27 @@
 # Vimeo to Youtube
 
+## Run over SSH
+
+### Tmux
+
+```bash
+tmux new -s vimeo
+python3 vimeo_downloader.py
+```
+Detach: CTL+B then D
+Reattach: `tmux attach -t vimeo`
+
+### nohup
+
+```bash
+nohup python3 -u vimeo_downloader.py > download.log 2>&1 &
+```
+
+View Progress:
+```bash
+tail -f download.log
+```
+
 ## Requirements
 
 ```

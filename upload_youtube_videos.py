@@ -12,7 +12,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-SCOPES = ["https://googleapis.com"]
+SCOPES = ["https://www." + "googleapis.com" + "/auth/youtube.upload"]
 CLIENT_SECRETS_FILE = "client_secrets.json"
 TOKEN_FILE = "token.json"
 CHUNK_SIZE = 5 * 1024 * 1024  # 5 MB chunks to enable live progress updates

@@ -7,12 +7,11 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://googleapis.com"]
-
+SCOPES = ["https://www." + "googleapis.com" + "/auth/youtube.upload"]
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate token.json locally for headless YouTube API uploads."
+        description="Print OAuth URL to generate token.json without opening a browser."
     )
     parser.add_argument(
         "-s",
@@ -25,6 +24,13 @@ def main():
         "--token",
         default="token.json",
         help="Output path for token.json (default: token.json)",
+    )
+    parser.add_argument(
+        "-p",
+        "--port",
+        type=int,
+        default=8080,
+        help="Local callback port (default: 8080)",
     )
     args = parser.parse_args()
 
@@ -44,17 +50,18 @@ def main():
         print("Refreshing existing expired token...")
         creds.refresh(Request())
     else:
-        print("Opening browser for Google authentication...")
         flow = InstalledAppFlow.from_client_secrets_file(args.secrets, SCOPES)
-        # prompt="consent" ensures a refresh_token is always returned
-        creds = flow.run_local_server(port=0, prompt="consent")
+        # Prints the authorization URL to the terminal without launching a browser
+        creds = flow.run_local_server(
+            port=args.port,
+            open_browser=False,
+            prompt="consent",
+        )
 
     with open(args.token, "w", encoding="utf-8") as token_file:
         token_file.write(creds.to_json())
 
     print(f"\nSuccess! Credentials saved to '{args.token}'.")
-    print("You can now copy both files to your remote server.")
-
 
 if __name__ == "__main__":
     main()

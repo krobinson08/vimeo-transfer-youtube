@@ -65,6 +65,8 @@ You get this file from the Google Cloud Console under APIs & Services > Credenti
 
 You do not create this manually. The first time you run upload_videos.py, a browser window opens asking you to log into your Google/YouTube account and grant permission. Once approved, the script automatically writes token.json so you won't have to log in again on future runs:
 
+Can also be generated on another computer using `youtube_auth_only.py` script, that still requires the `client_secrets.json`.
+
 ```json
 {
   "token": "ya29.a0AfB_byC...your_short_lived_access_token...",

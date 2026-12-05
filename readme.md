@@ -83,3 +83,9 @@ Can also be generated on another computer using `youtube_auth_only.py` script, t
   "expiry": "2026-12-05T21:08:00.123456Z"
 }
 ```
+
+### Run over SSH
+
+```bash
+nohup python3 -u ./upload_youtube_videos.py -j vimeo-20261205-005957.json -d ./downloads > ./downloads/upload.log 2>&1 &
+```

@@ -112,7 +112,8 @@ def upload_video(youtube, file_path, title, description):
             "categoryId": "22",
         },
         "status": {
-            "privacyStatus": "private"
+            "privacyStatus": "private",
+            "selfDeclaredMadeForKids": False,
         },
     }
 

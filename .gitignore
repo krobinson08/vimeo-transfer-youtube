@@ -3,6 +3,10 @@
 vimeo-*.json
 vimeo-*.csv
 
+## Youtube Secrets
+client_secrets.json
+token.json
+
 ## location where the downloaded videos are saved
 /downloads/*
 !/downloads/.gitkeep

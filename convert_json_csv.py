@@ -42,7 +42,7 @@ def convert_videos_to_csv(json_path: Path, csv_path: Path) -> None:
 
         yt_id = item.get("youtube_id")
         item["youtube_url"] = (
-            f"https://youtube.com//watch?v={yt_id}" if yt_id else ""
+            f"https://youtube.com/watch?v={yt_id}" if yt_id else ""
         )
 
     # Ensure output parent directory exists
